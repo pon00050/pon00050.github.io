@@ -4,7 +4,8 @@ Google Search Central (references: pon00050/site-search-reports REFERENCES.md). 
 ERRORS (exit 1, so GitHub emails the owner):
   page not HTTP 200 | robots meta noindex/none | canonical missing or not the sitemap URL | <title> missing or used on
   another page | meta description missing | no <h1> | JSON-LD that does not parse | lastmod not an ISO date or in the
-  future | a sitemap URL that no other page of its project links to (the project index is exempt)
+  future | a sitemap URL that no other page of its project links to (the project index is exempt) | no GoatCounter tag
+  (site standard since 2026-12-14, not a search guideline)
 WARNINGS (listed, never fail): title under 15 or description under 50 characters ("overly short", Bing guideline 13;
   the cut-offs are ours, the guideline gives none) | duplicate description (Bing 13) | <img> without alt (Bing 12) |
   nosnippet/noarchive/nocache (Bing 10: limit Bing/Copilot use). Long titles and several <h1> are not flagged: neither
@@ -122,6 +123,8 @@ def main():
                 warnings.append(f"{url}: meta description is only {len(dsc)} characters")
         if p.h1 == 0:
             errors.append(f"{url}: no <h1>")
+        if "pon00050.goatcounter.com/count" not in body:     # site standard (2026-12-14), not a search guideline
+            errors.append(f"{url}: no GoatCounter visit-count tag (add it to the project's page template)")
         for block in p.jsonld:
             try:
                 json.loads(block)
