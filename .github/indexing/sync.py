@@ -93,13 +93,26 @@ def main():
 
     state = json.load(open(STATE_PATH, encoding="utf-8"))
     changed = sorted(u for u, lm in current.items() if state.get(u) != lm)
-    print(f"{len(current)} URLs in sitemaps, {len(changed)} new or changed")
-    if changed and not DRY:
-        submit(changed)
+    # Bing guideline 9: tell IndexNow about deleted pages too. A URL that left the sitemaps counts as deleted only when
+    # it really answers 404/410, so a sitemap that failed to load can never make live pages look deleted.
+    removed = []
+    for u in sorted(set(state) - set(current)):
+        try:
+            get(u)
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                removed.append(u)
+        except urllib.error.URLError:
+            pass
+    print(f"{len(current)} URLs in sitemaps, {len(changed)} new or changed, {len(removed)} deleted")
+    if (changed or removed) and not DRY:
+        submit(changed + removed)
         for u in changed:
             state[u] = current[u]
+        for u in removed:
+            del state[u]
         json.dump(dict(sorted(state.items())), open(STATE_PATH, "w", encoding="utf-8", newline="\n"), indent=1)
-        print("IndexNow accepted:", *changed, sep="\n  ")
+        print("IndexNow accepted:", *(changed + [u + " (deleted)" for u in removed]), sep="\n  ")
 
     if problems:
         print("\nPROBLEMS:", *problems, sep="\n  ")

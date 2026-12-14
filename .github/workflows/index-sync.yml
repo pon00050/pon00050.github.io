@@ -1,10 +1,13 @@
 name: index-sync
-# Tells search engines about every project listed on the homepage. See .github/indexing/sync.py.
+# Tells search engines about every project listed on the homepage (sync.py), and checks every sitemap page against the
+# machine-checkable Bing/Google guidelines (audit.py). Hourly, so changes reach IndexNow soon after they go live (Bing
+# guideline 4 prefers prompt, small submissions). On the schedule the audit fails only for errors that are new since
+# the last committed audit.json, so a lasting defect is emailed once; a push or manual run fails on any error.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,10 +23,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/indexing/sync.py
-      - name: Commit robots.txt and state
+      - name: Guideline audit
+        if: always()
+        run: |
+          set -o pipefail
+          git show HEAD:.github/indexing/audit.json > /tmp/prev_audit.json 2>/dev/null || echo '{"errors": []}' > /tmp/prev_audit.json
+          if [ "${{ github.event_name }}" = "schedule" ]; then ONLY_NEW="--only-new /tmp/prev_audit.json"; else ONLY_NEW=""; fi
+          python .github/indexing/audit.py --json .github/indexing/audit.json $ONLY_NEW | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit robots.txt, state and audit
         if: always()
         run: |
           git config user.name "index-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add robots.txt .github/indexing/state.json
-          git diff --cached --quiet || { git commit -m "index-sync: robots.txt and IndexNow state"; git push; }
+          git add robots.txt .github/indexing/state.json .github/indexing/audit.json 2>/dev/null || git add robots.txt .github/indexing/state.json
+          git diff --cached --quiet || { git commit -m "index-sync: robots.txt, IndexNow state and guideline audit"; git push; }
