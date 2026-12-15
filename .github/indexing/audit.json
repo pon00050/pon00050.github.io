@@ -1,9 +1,5 @@
 {
  "urls": 36,
  "errors": [],
- "warnings": [
-  "https://pon00050.github.io/masga-ledger/sources.html: meta description is only 33 characters",
-  "meta description shared by 2 pages: https://pon00050.github.io/cn-my-crude-mirror/disclosure.html, https://pon00050.github.io/kr-ir-condensate-closure/disclosure.html",
-  "meta description shared by 2 pages: https://pon00050.github.io/cn-my-crude-mirror/sources.html, https://pon00050.github.io/kr-ir-condensate-closure/sources.html"
- ]
+ "warnings": []
 }
