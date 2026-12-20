@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Sitemap: https://pon00050.github.io/sitemap.xml
 Sitemap: https://pon00050.github.io/cn-my-crude-mirror/sitemap.xml
+Sitemap: https://pon00050.github.io/cultural-worldbuilding-lab/sitemap.xml
 Sitemap: https://pon00050.github.io/kr-export-receivables-case/sitemap.xml
 Sitemap: https://pon00050.github.io/kr-ir-condensate-closure/sitemap.xml
 Sitemap: https://pon00050.github.io/kr-pg-settlement-protection-register/sitemap.xml
