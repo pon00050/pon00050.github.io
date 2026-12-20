@@ -1,8 +1,6 @@
 {
  "urls": 46,
- "errors": [
-  "https://pon00050.github.io/masga-ledger/data.html: HTTP 503"
- ],
+ "errors": [],
  "warnings": [
   "https://pon00050.github.io/us-china-commitments-ledger/caveats.html: meta description is only 42 characters"
  ]
