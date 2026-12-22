@@ -1,7 +1,9 @@
 {
- "urls": 64,
+ "urls": 68,
  "errors": [],
  "warnings": [
+  "https://pon00050.github.io/ma-diagnosis-audit-ledger/corrections.html: title is only 11 characters",
+  "https://pon00050.github.io/ma-diagnosis-audit-ledger/method.html: title is only 6 characters",
   "https://pon00050.github.io/us-china-commitments-ledger/caveats.html: meta description is only 42 characters"
  ]
 }
