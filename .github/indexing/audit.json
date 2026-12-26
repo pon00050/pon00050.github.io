@@ -1,8 +1,6 @@
 {
  "urls": 193,
- "errors": [
-  "https://pon00050.github.io/kr-hanok-support-register/o/1093443.html: HTTP 503"
- ],
+ "errors": [],
  "warnings": [
   "https://pon00050.github.io/us-china-commitments-ledger/caveats.html: meta description is only 42 characters"
  ]
